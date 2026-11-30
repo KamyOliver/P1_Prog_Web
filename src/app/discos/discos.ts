@@ -3,6 +3,8 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Produto } from '../model/produto';
 import { ItemCesta } from '../model/item-cesta';
+import { CarrinhoService } from '../services/carrinho.service';
+import { inject } from '@angular/core';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -11,6 +13,8 @@ import { ItemCesta } from '../model/item-cesta';
   templateUrl: './discos.html',
 })
 export class Discos implements OnInit {
+
+private carrinhoService = inject(CarrinhoService);
 
   static produtos: Produto[] = [
 
@@ -685,47 +689,25 @@ export class Discos implements OnInit {
   // ADICIONAR PRODUTO À CESTA
   // ==========================================
 
-  comprar(produto: Produto) {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    let cesta: ItemCesta[] = [];
-    const json = localStorage.getItem('cesta');
-
-    if (json != null) {
-      try {
-        cesta = JSON.parse(json);
-      } catch {
-        cesta = [];
-      }
-    }
-
-    const itemExistente = cesta.find(
-      item => item.produto.codigo === produto.codigo
-    );
-
-    const valorUnitario = (produto.desconto && produto.desconto > 0 && produto.valorDesconto !== undefined)
-      ? produto.valorDesconto
-      : produto.valor;
-
-    if (itemExistente) {
-      if (itemExistente.quantidade < produto.estoque) {
-        itemExistente.quantidade++;
-        itemExistente.valorTotal = itemExistente.quantidade * valorUnitario;
-      }
-    } else {
-      const novoItem = new ItemCesta();
-      novoItem.produto = produto;
-      novoItem.quantidade = 1;
-      novoItem.valorTotal = valorUnitario;
-
-      cesta.push(novoItem);
-    }
-
-    localStorage.setItem('cesta', JSON.stringify(cesta));
-
-    // Redireciona direto para a página da cesta
-    this.router.navigate(['/cesta']);
+  
+comprar(produto: Produto): void {
+  if (!isPlatformBrowser(this.platformId)) {
+    return;
   }
+
+  this.carrinhoService.adicionar(produto.codigo, 1)
+    .subscribe({
+      next: () => {
+        alert('Produto adicionado à cesta com sucesso!');
+      },
+      error: (erro) => {
+        console.error('Erro ao adicionar produto:', erro);
+
+        alert(
+          erro.error?.mensagem ||
+          'Erro ao adicionar produto à cesta'
+        );
+      }
+    });
+}
 }
