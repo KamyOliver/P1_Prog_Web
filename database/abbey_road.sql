@@ -37,7 +37,7 @@ CREATE TABLE `carrinhos` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `usuario_id` (`usuario_id`),
   CONSTRAINT `carrinhos_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -68,7 +68,7 @@ CREATE TABLE `itens_carrinho` (
   CONSTRAINT `itens_carrinho_ibfk_1` FOREIGN KEY (`carrinho_id`) REFERENCES `carrinhos` (`id`) ON DELETE CASCADE,
   CONSTRAINT `itens_carrinho_ibfk_2` FOREIGN KEY (`produto_codigo`) REFERENCES `produtos` (`codigo`),
   CONSTRAINT `itens_carrinho_chk_1` CHECK ((`quantidade` > 0))
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -77,6 +77,7 @@ CREATE TABLE `itens_carrinho` (
 
 LOCK TABLES `itens_carrinho` WRITE;
 /*!40000 ALTER TABLE `itens_carrinho` DISABLE KEYS */;
+INSERT INTO `itens_carrinho` VALUES (9,1,'002-03',1),(10,1,'002-04',1),(11,1,'002-02',1);
 /*!40000 ALTER TABLE `itens_carrinho` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -100,7 +101,7 @@ CREATE TABLE `itens_pedido` (
   CONSTRAINT `itens_pedido_ibfk_2` FOREIGN KEY (`produto_codigo`) REFERENCES `produtos` (`codigo`),
   CONSTRAINT `itens_pedido_chk_1` CHECK ((`quantidade` > 0)),
   CONSTRAINT `itens_pedido_chk_2` CHECK ((`valor_unitario` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -109,7 +110,6 @@ CREATE TABLE `itens_pedido` (
 
 LOCK TABLES `itens_pedido` WRITE;
 /*!40000 ALTER TABLE `itens_pedido` DISABLE KEYS */;
-INSERT INTO `itens_pedido` VALUES (1,1,'001-01',1,315.00),(2,2,'001-01',1,315.00);
 /*!40000 ALTER TABLE `itens_pedido` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -130,7 +130,7 @@ CREATE TABLE `pedidos` (
   KEY `usuario_id` (`usuario_id`),
   CONSTRAINT `pedidos_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`),
   CONSTRAINT `pedidos_chk_1` CHECK ((`valor_total` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -139,7 +139,6 @@ CREATE TABLE `pedidos` (
 
 LOCK TABLES `pedidos` WRITE;
 /*!40000 ALTER TABLE `pedidos` DISABLE KEYS */;
-INSERT INTO `pedidos` VALUES (1,1,'2026-11-30 01:02:59',315.00,'Pendente'),(2,1,'2026-11-30 01:54:03',315.00,'Pendente');
 /*!40000 ALTER TABLE `pedidos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -173,7 +172,7 @@ CREATE TABLE `produtos` (
 
 LOCK TABLES `produtos` WRITE;
 /*!40000 ALTER TABLE `produtos` DISABLE KEYS */;
-INSERT INTO `produtos` (`codigo`, `genero`, `banda`, `album`, `valor`, `desconto`, `estado`, `estoque`) VALUES ('001-01','Grunge','Alice in Chains','Dirt',350.00,10.00,'Mint',2),('001-02','Grunge','Alice in Chains','Jar Of Flies',300.00,10.00,'Good',4),('001-03','Grunge','Alice in Chains','Facelift',430.00,15.00,'Good',6),('001-04','Grunge','Alice in Chains','Alice in Chains',350.00,15.00,'Mint',8),('002-01','Grunge','Nirvana','Nevermind',330.00,0.00,'VG',2),('002-02','Grunge','Nirvana','In Utero',330.00,0.00,'NM',3),('002-03','Grunge','Nirvana','MTV Unplugged',350.00,0.00,'Good',5),('002-04','Grunge','Nirvana','Bleach',350.00,10.00,'NM',7),('002-05','Grunge','Nirvana','Incesticide',430.00,15.00,'NM',8),('003-01','Grunge','Soundgarden','Badmotorfinger',300.00,0.00,'VG',5),('003-02','Grunge','Soundgarden','Superunknown',440.00,10.00,'Good',4),('003-03','Grunge','Stone Temple Pilots','Purple',430.00,0.00,'Mint',3),('003-04','Grunge','Stone Temple Pilots','Core',480.00,13.00,'Good',2),('004-01','Rock','The Beatles','Revolver',300.00,10.00,'VG',1),('004-02','Rock','The Beatles','Let It Be',300.00,0.00,'Mint',3),('004-03','Rock','The Beatles','Abbey Road',330.00,0.00,'Good',4),('004-04','Rock','The Beatles','The Beatles (White Album)',520.00,5.00,'NM',2),('004-05','Rock','The Beatles','Sgt. Pepper\'s',340.00,5.00,'Mint',5),('004-06','Rock','The Beatles','Rubber Soul',300.00,0.00,'NM',4),('004-07','Rock','The Beatles','Help',330.00,10.00,'Good',3),('005-01','Rock','Led Zeppelin','Physical Graffiti',450.00,15.00,'Good',7),('005-02','Rock','Led Zeppelin','Houses of the Holy',370.00,5.00,'NM',3),('005-03','Rock','Led Zeppelin','Presence',350.00,5.00,'Mint',5),('005-04','Rock','Led Zeppelin','Led Zeppelin IV',400.00,5.00,'NM',2),('006-01','Rock','Pink Floyd','The Dark Side of the Moon',390.00,5.00,'Good',3),('006-02','Rock','Pink Floyd','Wish You Were Here',380.00,10.00,'NM',4),('006-03','Rock','Pink Floyd','Animals',400.00,10.00,'Mint',2),('006-04','Rock','Pink Floyd','Meddle',400.00,10.00,'Good',7),('006-05','Rock','Pink Floyd','Atom Heart Mother',350.00,10.00,'NM',5),('007-01','Rap','Racionais','Box: Nada Como um Dia',1000.00,0.00,'NM',3),('007-02','Rap','Racionais','Sobrevivendo no Inferno',650.00,0.00,'NM',7),('007-03','Rap','Racionais','Raio X do Brasil',320.00,0.00,'NM',2),('008-01','MPB','Marcos Valle','Previsão do Tempo',180.00,15.00,'NM',5),('008-02','MPB','Marcos Valle','Marcos Valle',220.00,0.00,'NM',7),('009-01','MPB','Milton Nascimento','Clube da Esquina 1',1200.00,10.00,'NM',3),('009-02','MPB','Milton Nascimento','Clube da Esquina 2',350.00,0.00,'NM',4);
+INSERT INTO `produtos` (`codigo`, `genero`, `banda`, `album`, `valor`, `desconto`, `estado`, `estoque`) VALUES ('001-01','Grunge','Alice in Chains','Dirt',350.00,10.00,'Mint',2),('001-02','Grunge','Alice in Chains','Jar Of Flies',300.00,10.00,'Good',4),('001-03','Grunge','Alice in Chains','Facelift',430.00,15.00,'Good',6),('001-04','Grunge','Alice in Chains','Alice in Chains',350.00,15.00,'Mint',8),('002-01','Grunge','Nirvana','Nevermind',330.00,0.00,'VG',1),('002-02','Grunge','Nirvana','In Utero',330.00,0.00,'NM',2),('002-03','Grunge','Nirvana','MTV Unplugged',350.00,0.00,'Good',5),('002-04','Grunge','Nirvana','Bleach',350.00,10.00,'NM',7),('002-05','Grunge','Nirvana','Incesticide',430.00,15.00,'NM',8),('003-01','Grunge','Soundgarden','Badmotorfinger',300.00,0.00,'VG',5),('003-02','Grunge','Soundgarden','Superunknown',440.00,10.00,'Good',4),('003-03','Grunge','Stone Temple Pilots','Purple',430.00,0.00,'Mint',3),('003-04','Grunge','Stone Temple Pilots','Core',480.00,13.00,'Good',2),('004-01','Rock','The Beatles','Revolver',300.00,10.00,'VG',1),('004-02','Rock','The Beatles','Let It Be',300.00,0.00,'Mint',3),('004-03','Rock','The Beatles','Abbey Road',330.00,0.00,'Good',4),('004-04','Rock','The Beatles','The Beatles (White Album)',520.00,5.00,'NM',2),('004-05','Rock','The Beatles','Sgt. Pepper\'s',340.00,5.00,'Mint',5),('004-06','Rock','The Beatles','Rubber Soul',300.00,0.00,'NM',4),('004-07','Rock','The Beatles','Help',330.00,10.00,'Good',3),('005-01','Rock','Led Zeppelin','Physical Graffiti',450.00,15.00,'Good',7),('005-02','Rock','Led Zeppelin','Houses of the Holy',370.00,5.00,'NM',3),('005-03','Rock','Led Zeppelin','Presence',350.00,5.00,'Mint',5),('005-04','Rock','Led Zeppelin','Led Zeppelin IV',400.00,5.00,'NM',2),('006-01','Rock','Pink Floyd','The Dark Side of the Moon',390.00,5.00,'Good',3),('006-02','Rock','Pink Floyd','Wish You Were Here',380.00,10.00,'NM',4),('006-03','Rock','Pink Floyd','Animals',400.00,10.00,'Mint',2),('006-04','Rock','Pink Floyd','Meddle',400.00,10.00,'Good',7),('006-05','Rock','Pink Floyd','Atom Heart Mother',350.00,10.00,'NM',5),('007-01','Rap','Racionais','Box: Nada Como um Dia',1000.00,0.00,'NM',3),('007-02','Rap','Racionais','Sobrevivendo no Inferno',650.00,0.00,'NM',7),('007-03','Rap','Racionais','Raio X do Brasil',320.00,0.00,'NM',2),('008-01','MPB','Marcos Valle','Previsão do Tempo',180.00,15.00,'NM',5),('008-02','MPB','Marcos Valle','Marcos Valle',220.00,0.00,'NM',7),('009-01','MPB','Milton Nascimento','Clube da Esquina 1',1200.00,10.00,'NM',3),('009-02','MPB','Milton Nascimento','Clube da Esquina 2',350.00,0.00,'NM',4);
 /*!40000 ALTER TABLE `produtos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -190,10 +189,12 @@ CREATE TABLE `usuarios` (
   `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `senha` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `telefone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `documento` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `logradouro` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `data_cadastro` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -202,7 +203,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'Cliente Teste','teste@example.com','$2b$12$SDrD37xGhHez6cZ.Po53HOqbfLbNhwas0FYH2xarfJ31YeD5egIom','11999999999','2026-11-29 23:59:53');
+INSERT INTO `usuarios` VALUES (1,'Cliente Teste','teste@example.com','$2b$12$SDrD37xGhHez6cZ.Po53HOqbfLbNhwas0FYH2xarfJ31YeD5egIom','11999999999','','','2026-11-29 23:59:53'),(2,'mariazinha da silva','maria_zinha.silva@gmail.com','$2b$12$jQrFfJeR4PT5ktHaRmnene5l./3YTddMVYKrS.OPx6qw.yGgP2S6C','11989898988','52352362402','testes 02','2026-11-30 16:22:13');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -215,4 +216,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-30  2:07:22
+-- Dump completed on 2026-11-30 16:54:30

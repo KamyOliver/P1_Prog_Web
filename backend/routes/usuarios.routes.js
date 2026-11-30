@@ -10,7 +10,14 @@ const router = express.Router();
 // POST - Cadastrar usuário
 router.post('/cadastro', async (req, res) => {
     try {
-        const { nome, email, senha, telefone } = req.body || {};
+        const {
+            nome,
+            email,
+            senha,
+            telefone,
+            documento,
+            logradouro
+        } = req.body || {};
 
         // Validar os dados
         if (
@@ -23,9 +30,17 @@ router.post('/cadastro', async (req, res) => {
             typeof senha !== 'string' ||
             senha.length < 8 ||
             Buffer.byteLength(senha, 'utf8') > 72 ||
-            (telefone != null &&
-                (typeof telefone !== 'string' ||
-                 telefone.length > 20))
+            !/[a-z]/.test(senha) ||
+            !/[A-Z]/.test(senha) ||
+            !/[0-9]/.test(senha) ||
+            !/[!@#$%?&]/.test(senha) ||
+            typeof telefone !== 'string' ||
+            !/^[0-9() .+\-]{10,20}$/.test(telefone) ||
+            typeof documento !== 'string' ||
+            !/^(\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/.test(documento.trim()) ||
+            typeof logradouro !== 'string' ||
+            !logradouro.trim() ||
+            logradouro.length > 255
         ) {
             return res.status(400).json({
                 mensagem: 'Dados de cadastro inválidos'
@@ -41,13 +56,15 @@ router.post('/cadastro', async (req, res) => {
         // Cadastrar usuário no banco
         const [resultado] = await db.execute(
             `INSERT INTO usuarios
-            (nome, email, senha, telefone)
-            VALUES (?, ?, ?, ?)`,
+            (nome, email, senha, telefone, documento, logradouro)
+            VALUES (?, ?, ?, ?, ?, ?)`,
             [
                 nome.trim(),
                 emailNormalizado,
                 senhaHash,
-                telefone || null
+                telefone.trim(),
+                documento.trim(),
+                logradouro.trim()
             ]
         );
 
@@ -148,7 +165,8 @@ router.post('/login', async (req, res) => {
 router.get('/perfil', autenticar, async (req, res) => {
     try {
         const [usuarios] = await db.execute(
-            `SELECT id, nome, email, telefone, data_cadastro
+            `SELECT id, nome, email, telefone,
+                    documento, logradouro, data_cadastro
              FROM usuarios
              WHERE id = ?`,
             [req.usuarioId]
@@ -170,6 +188,5 @@ router.get('/perfil', autenticar, async (req, res) => {
         });
     }
 });
-
 
 module.exports = router;
